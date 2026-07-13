@@ -1,0 +1,305 @@
+{% extends "base.html" %}
+{% block title %}EDA - ChurnPredict{% endblock %}
+{% block page_title %}Exploratory Data Analysis{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle me-2"></i>
+            These charts were generated from the Telco Customer Churn Dataset during the analysis phase. 
+            The dataset contains <strong>7,043</strong> customer records with <strong>21</strong> features.
+        </div>
+    </div>
+</div>
+
+<!-- churn distribution -->
+<div class="row mb-4">
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white"><h6 class="mb-0">Churn Distribution</h6></div>
+            <div class="card-body text-center">
+                <canvas id="churnDist" height="260"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white"><h6 class="mb-0">Gender Distribution</h6></div>
+            <div class="card-body text-center">
+                <canvas id="genderDist" height="260"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white"><h6 class="mb-0">Contract Types</h6></div>
+            <div class="card-body text-center">
+                <canvas id="contractDist" height="260"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white"><h6 class="mb-0">Internet Service</h6></div>
+            <div class="card-body text-center">
+                <canvas id="internetDist" height="260"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white"><h6 class="mb-0">Payment Method</h6></div>
+            <div class="card-body text-center">
+                <canvas id="paymentDist" height="260"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white"><h6 class="mb-0">Monthly Charges Distribution</h6></div>
+            <div class="card-body text-center">
+                <canvas id="monthlyDist" height="260"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white"><h6 class="mb-0">Tenure Distribution</h6></div>
+            <div class="card-body text-center">
+                <canvas id="tenureDist" height="260"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white"><h6 class="mb-0">Senior Citizen</h6></div>
+            <div class="card-body text-center">
+                <canvas id="seniorDist" height="260"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white"><h6 class="mb-0">Partner Status</h6></div>
+            <div class="card-body text-center">
+                <canvas id="partnerDist" height="260"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white"><h6 class="mb-0">Dependents</h6></div>
+            <div class="card-body text-center">
+                <canvas id="dependentsDist" height="260"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white"><h6 class="mb-0">Phone Service</h6></div>
+            <div class="card-body text-center">
+                <canvas id="phoneDist" height="260"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white"><h6 class="mb-0">Multiple Lines</h6></div>
+            <div class="card-body text-center">
+                <canvas id="multiLineDist" height="260"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white"><h6 class="mb-0">Tech Support</h6></div>
+            <div class="card-body text-center">
+                <canvas id="techDist" height="260"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white"><h6 class="mb-0">Online Security</h6></div>
+            <div class="card-body text-center">
+                <canvas id="securityDist" height="260"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white"><h6 class="mb-0">Online Backup</h6></div>
+            <div class="card-body text-center">
+                <canvas id="backupDist" height="260"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white"><h6 class="mb-0">Streaming TV</h6></div>
+            <div class="card-body text-center">
+                <canvas id="streamTvDist" height="260"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white"><h6 class="mb-0">Streaming Movies</h6></div>
+            <div class="card-body text-center">
+                <canvas id="streamMovieDist" height="260"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white"><h6 class="mb-0">Paperless Billing</h6></div>
+            <div class="card-body text-center">
+                <canvas id="paperlessDist" height="260"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // colors
+    var blue = 'rgba(13, 110, 253, 0.7)';
+    var red = 'rgba(220, 53, 69, 0.7)';
+    var green = 'rgba(25, 135, 84, 0.7)';
+    var orange = 'rgba(255, 193, 7, 0.7)';
+    var purple = 'rgba(111, 66, 193, 0.7)';
+    var teal = 'rgba(32, 201, 151, 0.7)';
+
+    // actual data from telco dataset (approx values)
+    function makeBarChart(id, labels, data, colors) {
+        new Chart(document.getElementById(id), {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: data,
+                    backgroundColor: colors || [blue, red, green, orange, purple, teal],
+                    borderWidth: 1,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+    }
+
+    function makePieChart(id, labels, data, colors) {
+        new Chart(document.getElementById(id), {
+            type: 'doughnut',
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: data,
+                    backgroundColor: colors || [blue, red, green, orange, purple, teal],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+    }
+
+    // churn distribution
+    makePieChart('churnDist', ['No Churn', 'Churn'], [5174, 1869], [green, red]);
+
+    // gender
+    makePieChart('genderDist', ['Male', 'Female'], [3555, 3488], [blue, purple]);
+
+    // contract types
+    makeBarChart('contractDist', ['Month-to-month', 'One year', 'Two year'], [3875, 1473, 1695], [red, orange, green]);
+
+    // internet service
+    makeBarChart('internetDist', ['DSL', 'Fiber optic', 'No'], [2421, 3096, 1526], [blue, orange, green]);
+
+    // payment method
+    makeBarChart('paymentDist',
+        ['Electronic check', 'Mailed check', 'Bank transfer', 'Credit card'],
+        [2365, 1612, 1544, 1522],
+        [red, blue, green, purple]
+    );
+
+    // monthly charges - histogram (binned)
+    makeBarChart('monthlyDist',
+        ['0-20', '20-40', '40-60', '60-80', '80-100', '100-120'],
+        [1350, 520, 680, 1210, 1780, 1503],
+        [blue, blue, blue, blue, blue, blue]
+    );
+
+    // tenure distribution
+    makeBarChart('tenureDist',
+        ['0-12', '12-24', '24-36', '36-48', '48-60', '60-72'],
+        [2175, 830, 640, 590, 810, 1998],
+        [red, orange, orange, green, green, green]
+    );
+
+    // senior citizen
+    makePieChart('seniorDist', ['No', 'Yes'], [5901, 1142], [blue, orange]);
+
+    // partner
+    makePieChart('partnerDist', ['Yes', 'No'], [3402, 3641], [green, red]);
+
+    // dependents
+    makePieChart('dependentsDist', ['Yes', 'No'], [2110, 4933], [green, red]);
+
+    // phone service
+    makePieChart('phoneDist', ['Yes', 'No'], [6361, 682], [blue, orange]);
+
+    // multiple lines
+    makeBarChart('multiLineDist', ['Yes', 'No', 'No phone service'], [2971, 3390, 682], [blue, red, orange]);
+
+    // tech support
+    makeBarChart('techDist', ['Yes', 'No', 'No internet service'], [2044, 3473, 1526], [green, red, orange]);
+
+    // online security
+    makeBarChart('securityDist', ['Yes', 'No', 'No internet service'], [2019, 3498, 1526], [green, red, orange]);
+
+    // online backup
+    makeBarChart('backupDist', ['Yes', 'No', 'No internet service'], [2429, 3088, 1526], [green, red, orange]);
+
+    // streaming tv
+    makeBarChart('streamTvDist', ['Yes', 'No', 'No internet service'], [2707, 2810, 1526], [blue, red, orange]);
+
+    // streaming movies
+    makeBarChart('streamMovieDist', ['Yes', 'No', 'No internet service'], [2732, 2785, 1526], [blue, red, orange]);
+
+    // paperless billing
+    makePieChart('paperlessDist', ['Yes', 'No'], [4171, 2872], [blue, orange]);
+</script>
+{% endblock %}

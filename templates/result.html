@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Result - ChurnPredict{% endblock %}
+{% block page_title %}Prediction Result{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <!-- result card -->
+        <div class="card shadow-sm mb-4 {% if result == 'Churn' %}border-danger{% else %}border-success{% endif %}">
+            <div class="card-body text-center py-5">
+                {% if result == 'Churn' %}
+                    <div class="result-icon bg-danger-light mx-auto mb-3">
+                        <i class="bi bi-exclamation-triangle text-danger" style="font-size: 3rem;"></i>
+                    </div>
+                    <h2 class="text-danger mb-2">Customer Will Churn</h2>
+                    <p class="text-muted fs-5">This customer is likely to leave.</p>
+                {% else %}
+                    <div class="result-icon bg-success-light mx-auto mb-3">
+                        <i class="bi bi-check-circle text-success" style="font-size: 3rem;"></i>
+                    </div>
+                    <h2 class="text-success mb-2">Customer Will Stay</h2>
+                    <p class="text-muted fs-5">This customer is likely to continue the service.</p>
+                {% endif %}
+
+                <div class="my-4">
+                    <h4>Confidence Score</h4>
+                    <div class="progress mx-auto" style="max-width: 400px; height: 25px;">
+                        <div class="progress-bar {% if result == 'Churn' %}bg-danger{% else %}bg-success{% endif %}"
+                             role="progressbar" style="width: {{ confidence }}%;">
+                            {{ confidence }}%
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- explanation -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-white">
+                <h6 class="mb-0"><i class="bi bi-lightbulb me-2"></i>Prediction Explanation</h6>
+            </div>
+            <div class="card-body">
+                <p class="mb-0">{{ explanation }}</p>
+            </div>
+        </div>
+
+        <!-- customer details summary -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-white">
+                <h6 class="mb-0"><i class="bi bi-person-lines-fill me-2"></i>Customer Details</h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <table class="table table-sm">
+                            <tr><td class="text-muted">Gender</td><td>{{ data.gender }}</td></tr>
+                            <tr><td class="text-muted">Senior Citizen</td><td>{{ 'Yes' if data.senior_citizen == '1' else 'No' }}</td></tr>
+                            <tr><td class="text-muted">Partner</td><td>{{ data.partner }}</td></tr>
+                            <tr><td class="text-muted">Dependents</td><td>{{ data.dependents }}</td></tr>
+                            <tr><td class="text-muted">Tenure</td><td>{{ data.tenure }} months</td></tr>
+                            <tr><td class="text-muted">Contract</td><td>{{ data.contract }}</td></tr>
+                            <tr><td class="text-muted">Monthly Charges</td><td>${{ data.monthly_charges }}</td></tr>
+                            <tr><td class="text-muted">Total Charges</td><td>${{ data.total_charges }}</td></tr>
+                            <tr><td class="text-muted">Payment Method</td><td>{{ data.payment_method }}</td></tr>
+                            <tr><td class="text-muted">Paperless Billing</td><td>{{ data.paperless_billing }}</td></tr>
+                        </table>
+                    </div>
+                    <div class="col-md-6">
+                        <table class="table table-sm">
+                            <tr><td class="text-muted">Phone Service</td><td>{{ data.phone_service }}</td></tr>
+                            <tr><td class="text-muted">Multiple Lines</td><td>{{ data.multiple_lines }}</td></tr>
+                            <tr><td class="text-muted">Internet Service</td><td>{{ data.internet_service }}</td></tr>
+                            <tr><td class="text-muted">Online Security</td><td>{{ data.online_security }}</td></tr>
+                            <tr><td class="text-muted">Online Backup</td><td>{{ data.online_backup }}</td></tr>
+                            <tr><td class="text-muted">Device Protection</td><td>{{ data.device_protection }}</td></tr>
+                            <tr><td class="text-muted">Tech Support</td><td>{{ data.tech_support }}</td></tr>
+                            <tr><td class="text-muted">Streaming TV</td><td>{{ data.streaming_tv }}</td></tr>
+                            <tr><td class="text-muted">Streaming Movies</td><td>{{ data.streaming_movies }}</td></tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <a href="{{ url_for('pred.predict') }}" class="btn btn-primary me-2">
+                <i class="bi bi-plus-circle me-1"></i> New Prediction
+            </a>
+            <a href="{{ url_for('pred.history') }}" class="btn btn-outline-secondary">
+                <i class="bi bi-clock-history me-1"></i> View History
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

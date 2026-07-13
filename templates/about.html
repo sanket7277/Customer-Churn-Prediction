@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}About - ChurnPredict{% endblock %}
+{% block page_title %}About Project{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm mb-4">
+            <div class="card-body py-5 text-center">
+                <i class="bi bi-bar-chart-line text-primary mb-3" style="font-size: 3.5rem;"></i>
+                <h3 class="mb-3">Customer Churn Prediction System</h3>
+                <p class="text-muted fs-5 mb-4">A Machine Learning web application to predict telecom customer retention.</p>
+                
+                <div class="d-flex justify-content-center gap-2 mb-4">
+                    <span class="badge bg-primary px-3 py-2">Python</span>
+                    <span class="badge bg-success px-3 py-2">Flask</span>
+                    <span class="badge bg-warning text-dark px-3 py-2">Scikit-learn</span>
+                    <span class="badge bg-info text-dark px-3 py-2">Bootstrap 5</span>
+                    <span class="badge bg-secondary px-3 py-2">SQLite</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-white">
+                <h6 class="mb-0"><i class="bi bi-journal-bookmark me-2"></i>Project Details</h6>
+            </div>
+            <div class="card-body">
+                <h6 class="text-primary mt-2">Duration</h6>
+                <p>February 2025 – May 2025</p>
+
+                <h6 class="text-primary mt-4">Purpose</h6>
+                <p>
+                    This project was developed as a final year Computer Engineering project. 
+                    The goal is to help telecom companies identify customers who are at a high risk 
+                    of leaving (churning) so that proactive retention strategies can be applied.
+                </p>
+
+                <h6 class="text-primary mt-4">Dataset</h6>
+                <p>
+                    The model was trained on the <strong>Telco Customer Churn Dataset</strong>. It includes 
+                    customer demographics, account information (tenure, contract type, payment method), 
+                    and services signed up for (internet, tech support, streaming).
+                </p>
+
+                <h6 class="text-primary mt-4">Machine Learning pipeline</h6>
+                <ul>
+                    <li><strong>Data Cleaning:</strong> Handled missing values in TotalCharges, removed duplicates.</li>
+                    <li><strong>Encoding:</strong> Applied One-Hot Encoding for categorical variables and binary encoding for yes/no features.</li>
+                    <li><strong>Scaling:</strong> Used StandardScaler for numerical features like tenure and charges.</li>
+                    <li><strong>Modeling:</strong> Trained Logistic Regression and Random Forest models.</li>
+                    <li><strong>Selection:</strong> Logistic Regression was selected due to better accuracy and recall.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
